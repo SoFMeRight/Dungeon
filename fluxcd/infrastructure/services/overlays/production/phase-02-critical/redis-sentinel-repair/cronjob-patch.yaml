@@ -9,7 +9,7 @@ spec:
         spec:
           containers:
             - name: repair
-              image: docker.io/alpine/k8s:1.37.1
+              image: docker.io/alpine/k8s:1.37.3
               env:
                 - name: DRY_RUN
                   value: "false"

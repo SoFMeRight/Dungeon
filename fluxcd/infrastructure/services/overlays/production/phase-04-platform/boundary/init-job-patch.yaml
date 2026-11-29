@@ -13,7 +13,7 @@ spec:
     spec:
       initContainers:
         - name: openbao-reachable
-          image: docker.io/alpine/k8s:1.37.1
+          image: docker.io/alpine/k8s:1.37.3
           env:
             - name: VAULT_ADDR
               value: http://openbao.optcp-secrets.svc.cluster.local:8200
@@ -25,7 +25,7 @@ spec:
         - name: boundary-init
           image: docker.io/hashicorp/boundary:0.21.3
         - name: store-admin-login
-          image: docker.io/alpine/k8s:1.37.1
+          image: docker.io/alpine/k8s:1.37.3
           env:
             - name: VAULT_ADDR
               value: http://openbao.optcp-secrets.svc.cluster.local:8200
