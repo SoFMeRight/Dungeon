@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: navidrome
-          image: ghcr.io/navidrome/navidrome:0.64.2
+          image: ghcr.io/navidrome/navidrome:0.65.0
           imagePullPolicy: IfNotPresent
           securityContext:
             runAsNonRoot: true
