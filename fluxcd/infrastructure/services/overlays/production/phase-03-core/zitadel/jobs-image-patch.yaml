@@ -30,11 +30,11 @@ spec:
     spec:
       initContainers:
         - name: wait-for-db
-          image: docker.io/alpine/k8s:1.37.1
+          image: docker.io/alpine/k8s:1.37.3
       containers:
         - name: zitadel-setup
           image: ghcr.io/homelabhd/zitadel:v4.20.2@sha256:eb28517ac625bae62aafbde743712ed11c1218d4cbaac23fd37094b99c8e4d8b
         - name: machine-pat-writer
-          image: docker.io/alpine/k8s:1.37.1
+          image: docker.io/alpine/k8s:1.37.3
         - name: login-client-pat-writer
-          image: docker.io/alpine/k8s:1.37.1
+          image: docker.io/alpine/k8s:1.37.3
