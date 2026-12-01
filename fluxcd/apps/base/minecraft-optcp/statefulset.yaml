@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: minecraft
-          image: docker.io/itzg/minecraft-server:java25@sha256:dc15f05423064860968043de873316dbd0c027a7d9c8354826229d7c20dd4619
+          image: docker.io/itzg/minecraft-server:java25@sha256:d924139adbd5c112308600274584465e6f5f82e33c0f7029523047bb4ac7e0f4
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
