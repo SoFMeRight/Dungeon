@@ -15,7 +15,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: netalertx
-          image: ghcr.io/jokob-sk/netalertx:26.10.28
+          image: ghcr.io/jokob-sk/netalertx:26.11.1
           ports:
             - containerPort: 20211
               name: http
