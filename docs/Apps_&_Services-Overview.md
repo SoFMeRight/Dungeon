@@ -619,7 +619,7 @@
 - Replicas: 1/1
 - Hosts: speedtest.pcfae.com
 
-**Searxng — 2 components** — Deployment — 2026.11.23-a7163d091
+**Searxng — 2 components** — Deployment — 2026.11.30-ac80ddb03
 - Namespace: optcp-tools
 - Replicas: 3/3
 - Hosts: search.pcfae.com
@@ -773,12 +773,12 @@
 - Replicas: 2/2
 - Hosts: pve.pcfae.com
 
-**Bulwark** — StatefulSet — 1.22.0
+**Bulwark** — StatefulSet — 1.22.1
 - Namespace: optcp-delivery-bag
 - Replicas: 1/1
 - Hosts: mail.optcp.com
 
-**Stalwart — 4 components** — Deployment — v1.2.0
+**Stalwart — 4 components** — Deployment — v1.2.2
 - Namespace: optcp-delivery-bag
 - Replicas: 1/1
 - Hosts: mail-admin.optcp.com, mail.optcp.com
@@ -788,7 +788,7 @@
   - stalwart-redis (StatefulSet, cache)
   - stalwart-sentinel-sentinel (StatefulSet, cache)
 
-**Ntfy** — StatefulSet — v2.38.2
+**Ntfy** — StatefulSet — v2.38.3
 - Namespace: optcp-gossip-stone
 - Replicas: 1/1
 - Hosts: ntfy.pcfae.com, ntfy.prplanit.com
@@ -936,12 +936,12 @@
   - roundcube-primary-gmail (StatefulSet)
   - roundcube-primary-gmail-db (StatefulSet, database)
 
-**Netalertx** — StatefulSet — 26.10.28
+**Netalertx** — StatefulSet — 26.11.1
 - Namespace: optcp-telemetry
 - Replicas: 1/1
 - Hosts: hosts.optcp.com, hosts.pcfae.com, hosts.private.optcp.com
 
-**Navidrome** — Deployment — 0.64.2
+**Navidrome** — Deployment — 0.65.0
 - Namespace: optcp-media
 - Replicas: 1/1
 - Hosts: music.optcp.com
@@ -1059,7 +1059,7 @@
 - Replicas: 1/1
 - Hosts: convertx.pcfae.com
 
-**Draw Io** — StatefulSet — 32.7.4
+**Draw Io** — StatefulSet — 32.7.10
 - Namespace: optcp-tools
 - Replicas: 1/1
 - Hosts: draw.pcfae.com
@@ -1102,7 +1102,7 @@
   - neko-gateway (Deployment)
   - neko-vpn (StatefulSet)
 
-**Ollama** — StatefulSet — 0.40.18
+**Ollama** — StatefulSet — 0.40.19
 - Namespace: optcp-ai
 - Replicas: 1/1
 - Hosts: ollama.pcfae.com
@@ -1277,7 +1277,7 @@ Not yet placed: declare their namespaces under `gitops.dungeon.categories` to li
 | Istiod | optcp-service-mesh | ✅ |
 | Kube State Metrics | optcp-gossip-stone | ✅ |
 | Kyverno Admission Controller | optcp-policy-engine | ✅ |
-| Mariadb | prplanit-support | ✅ |
+| Mariadb | prplanit-support | ⚠️ |
 | Mosquitto | arbitorium-home | ✅ |
 | Netbird Router Dungeon | optcp-vpn | ✅ |
 | Netconsole Collector | optcp-telemetry | ✅ |
