@@ -15,12 +15,12 @@ spec:
         runAsGroup: 1001
       initContainers:
         - name: generate-initdb
-          image: docker.io/guacamole/guacamole@sha256:30801516ae840f0ff0b9e898e459dd7c8516a05bf6eee2000902cd706533ad52
+          image: docker.io/guacamole/guacamole@sha256:0bb373a9ac6e9bb19b9ff547783058ece0d849375da270ff8d7c45f799811b6a
         - name: init-db
           image: docker.io/postgres:15-alpine
       containers:
         - name: guacamole
-          image: docker.io/guacamole/guacamole@sha256:30801516ae840f0ff0b9e898e459dd7c8516a05bf6eee2000902cd706533ad52
+          image: docker.io/guacamole/guacamole@sha256:0bb373a9ac6e9bb19b9ff547783058ece0d849375da270ff8d7c45f799811b6a
           securityContext:
             readOnlyRootFilesystem: true
           resources:
