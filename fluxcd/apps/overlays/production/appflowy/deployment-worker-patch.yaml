@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: appflowy-worker
-          image: docker.io/appflowyinc/appflowy_worker:0.22.3
+          image: docker.io/appflowyinc/appflowy_worker:0.22.5
           securityContext:
             readOnlyRootFilesystem: true
           env:
