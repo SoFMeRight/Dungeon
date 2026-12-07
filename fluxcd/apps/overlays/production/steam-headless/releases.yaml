@@ -189,7 +189,7 @@ releases:
     tag: "{version}"
     asset_match: '^SoH-.*\.appimage$'
     # renovate: datasource=github-releases depName=HarbourMasters/Shipwright
-    version: "9.3.1"
+    version: "9.3.2"
     layout: raw
     mode: "0755"
     dest: /home/steamheadless/Applications/SoH.AppImage
