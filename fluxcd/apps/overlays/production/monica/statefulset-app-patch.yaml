@@ -11,12 +11,12 @@ spec:
     spec:
       initContainers:
         - name: copy-app
-          image: docker.io/monica:4.1.2-fpm-alpine@sha256:a6f9fd8a5f2f3c9ade39662cbe01b34a6fa1f7dd561ac0f20c0b19ce17c84571
+          image: docker.io/monica:4.1.2-fpm-alpine@sha256:69c1c4e97cada3f94d22093f0dcb1d79969c8ce694ce8a2a06e1947d0cf23e28
       containers:
         - name: nginx
           image: docker.io/nginx:1.31.10-alpine
         - name: monica
-          image: docker.io/monica:4.1.2-fpm-alpine@sha256:a6f9fd8a5f2f3c9ade39662cbe01b34a6fa1f7dd561ac0f20c0b19ce17c84571
+          image: docker.io/monica:4.1.2-fpm-alpine@sha256:69c1c4e97cada3f94d22093f0dcb1d79969c8ce694ce8a2a06e1947d0cf23e28
           env:
             - name: APP_URL
               value: "https://monica.pcfae.com"
