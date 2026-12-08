@@ -10,10 +10,10 @@ spec:
     spec:
       initContainers:
         - name: wait-for-db
-          image: docker.io/linuxserver/bookstack:v26.09.3-ls297
+          image: docker.io/linuxserver/bookstack:v26.12-ls304
       containers:
         - name: bookstack
-          image: docker.io/linuxserver/bookstack:v26.09.3-ls297
+          image: docker.io/linuxserver/bookstack:v26.12-ls304
           volumeMounts:
             - $patch: replace
             - name: hyrule-castle-bookstack-config
