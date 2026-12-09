@@ -53,7 +53,7 @@ releases:
     tag: "v{version}"
     asset: "PPSSPP-v{version}-anylinux-x86_64.AppImage"
     # renovate: datasource=github-releases depName=hrydgard/ppsspp extractVersion=^v(?<version>.+)$
-    version: "1.20.4"
+    version: "2.0"
     layout: raw
     mode: "0755"
     dest: /home/steamheadless/Applications/PPSSPP.AppImage
