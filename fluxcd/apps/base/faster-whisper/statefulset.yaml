@@ -17,7 +17,7 @@ spec:
       serviceAccountName: faster-whisper
       containers:
         - name: faster-whisper
-          image: docker.io/linuxserver/faster-whisper:gpu-v3.9.1-ls77@sha256:dee1f485c5d4eaf5e27f1939fa8fbfdd292c2737af649f81da360480669ed3ba
+          image: docker.io/linuxserver/faster-whisper:gpu-v3.12.0-ls84@sha256:366471e3c4bf0c39de4a5647125ca746d7a0ecdcf2f9679892a9c303645bda66
           # LSIO/s6-overlay (PUID/PGID), root-required. Partial hardening: drop ALL + s6's
           # file-perm/setuid caps + seccomp. GPU is runtime/cgroup-based (caps don't affect it).
           securityContext:
