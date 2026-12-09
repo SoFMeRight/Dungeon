@@ -20,7 +20,7 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: setup-nvme
-          image: ghcr.io/homelabhd/ansible:v2.22.0@sha256:001483870196e1971ace861151f8e1b09fa42a9bd954062d2e8c9dee44fb7617
+          image: ghcr.io/homelabhd/ansible:v2.22.1@sha256:98a7e2e6267c273c09aa460783a7459f01cc302b632e8de35558ee1a5a664aa3
           command:
             - ansible-playbook
             - /scripts/cephfs-init-rootpaths.yml
@@ -52,7 +52,7 @@ spec:
             - name: tmp
               mountPath: /tmp
         - name: setup-hdd
-          image: ghcr.io/homelabhd/ansible:v2.22.0@sha256:001483870196e1971ace861151f8e1b09fa42a9bd954062d2e8c9dee44fb7617
+          image: ghcr.io/homelabhd/ansible:v2.22.1@sha256:98a7e2e6267c273c09aa460783a7459f01cc302b632e8de35558ee1a5a664aa3
           command:
             - ansible-playbook
             - /scripts/cephfs-init-rootpaths.yml
@@ -85,7 +85,7 @@ spec:
               mountPath: /tmp
       containers:
         - name: complete
-          image: ghcr.io/homelabhd/ansible:v2.22.0@sha256:001483870196e1971ace861151f8e1b09fa42a9bd954062d2e8c9dee44fb7617
+          image: ghcr.io/homelabhd/ansible:v2.22.1@sha256:98a7e2e6267c273c09aa460783a7459f01cc302b632e8de35558ee1a5a664aa3
           command:
             - echo
             - "ARK SA CephFS initialization complete"
