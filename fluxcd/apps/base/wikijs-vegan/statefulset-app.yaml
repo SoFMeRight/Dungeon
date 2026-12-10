@@ -72,8 +72,13 @@ spec:
       volumes:
         - name: ssh
           emptyDir:
-            sizeLimit: 10Mi
+            medium: Memory
+            sizeLimit: 1Mi
         - name: git-key
           secret:
             secretName: wikijs-vegan-git
             defaultMode: 0440
+            optional: true
+            items:
+              - key: id_ed25519
+                path: id_ed25519

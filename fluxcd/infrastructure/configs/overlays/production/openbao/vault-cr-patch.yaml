@@ -464,7 +464,7 @@ spec:
               - email
               - offline_access
             bound_claims:
-              roles: "Admin"
+              roles: "operator"
           # Operators: one-hour SSH certificates for their own username, nothing else; the
           # login lasts a working day so the client re-signs without a new Zitadel round.
           - name: operator

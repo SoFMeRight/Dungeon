@@ -13,6 +13,30 @@ spec:
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
+      initContainers:
+        - name: install-git-key
+          image: ghcr.io/requarks/wiki:2
+          command:
+            - sh
+            - -ec
+            - |
+              if [ ! -s /git-key/id_ed25519 ]; then
+                echo "Wiki.js Git deploy key is unavailable" >&2
+                exit 0
+              fi
+              install -m 0600 /git-key/id_ed25519 /ssh/id_ed25519
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: git-key
+              mountPath: /git-key
+              readOnly: true
+            - name: ssh
+              mountPath: /ssh
       containers:
         - name: wikijs
           image: ghcr.io/requarks/wiki:2
