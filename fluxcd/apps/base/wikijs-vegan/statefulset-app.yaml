@@ -21,6 +21,7 @@ spec:
         runAsNonRoot: true
         runAsUser: 1000
         runAsGroup: 1000
+        fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
       containers:
@@ -57,6 +58,10 @@ spec:
                 secretKeyRef:
                   name: wikijs-vegan-secrets
                   key: postgres_password
+          volumeMounts:
+            - name: ssh
+              mountPath: /wiki/ssh
+              readOnly: true
           resources:
             requests:
               memory: 512Mi
@@ -64,3 +69,11 @@ spec:
             limits:
               memory: 512Mi
               cpu: 506m
+      volumes:
+        - name: ssh
+          emptyDir:
+            sizeLimit: 10Mi
+        - name: git-key
+          secret:
+            secretName: wikijs-vegan-git
+            defaultMode: 0440
