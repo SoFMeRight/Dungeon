@@ -236,6 +236,11 @@ spec:
           path "optcp/data/apps/netbird-router/netbird" {
             capabilities = ["read"]
           }
+      - name: wikijs-vegan-git
+        rules: |
+          path "optcp/data/apps/wikijs-vegan/git.optcp.com" {
+            capabilities = ["read"]
+          }
       - name: netbox
         rules: |
           path "optcp/data/apps/netbox/app" {
@@ -371,6 +376,11 @@ spec:
             bound_service_account_names: ["netbird-router-dungeon"]
             bound_service_account_namespaces: ["optcp-vpn"]
             policies: ["netbird-router"]
+            ttl: 1h
+          - name: wikijs-vegan-git
+            bound_service_account_names: ["wikijs-vegan"]
+            bound_service_account_namespaces: ["yesimvegan-web"]
+            policies: ["wikijs-vegan-git"]
             ttl: 1h
           - name: netbox
             bound_service_account_names: ["netbox-server"]
