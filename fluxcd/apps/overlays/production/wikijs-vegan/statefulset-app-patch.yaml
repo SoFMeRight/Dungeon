@@ -43,8 +43,6 @@ spec:
           securityContext:
             readOnlyRootFilesystem: true
           volumeMounts:
-            - name: cache
-              mountPath: /wiki/.cache
             - name: tmp
               mountPath: /tmp
             - name: data
@@ -53,8 +51,6 @@ spec:
         # readOnlyRootFilesystem: page content lives in the external postgres DB, but wikijs
         # still needs a writable working dir at /wiki/data (uploads/cache) — without it, the
         # background upload purge fails to mkdir /wiki/data/uploads and the app 500s. /tmp scratch.
-        - name: cache
-          emptyDir: {}
         - name: tmp
           emptyDir: {}
         - name: data
