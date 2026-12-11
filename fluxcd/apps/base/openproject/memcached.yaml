@@ -25,7 +25,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: memcached
-          image: docker.io/library/memcached:1.6.45-alpine
+          image: docker.io/library/memcached:1.6.46-alpine
           args: ["-m", "64"]
           ports:
             - name: memcache
