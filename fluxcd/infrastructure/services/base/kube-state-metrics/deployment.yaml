@@ -24,7 +24,7 @@ spec:
       automountServiceAccountToken: true
       containers:
         - name: kube-state-metrics
-          image: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0
+          image: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0
           args:
             # kube_namespace_labels does not exist unless the labels are named here:
             # kube-state-metrics collects namespace objects either way, but emits no
