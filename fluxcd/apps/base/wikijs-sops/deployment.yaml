@@ -85,12 +85,12 @@ spec:
               protocol: TCP
           readinessProbe:
             httpGet:
-              path: /healthz
+              path: /login
               port: 3000
             periodSeconds: 15
           livenessProbe:
             httpGet:
-              path: /healthz
+              path: /login
               port: 3000
             initialDelaySeconds: 60
             periodSeconds: 30
