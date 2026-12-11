@@ -15,7 +15,7 @@ spec:
         runAsGroup: 1000
       initContainers:
         - name: install-git-key
-          image: ghcr.io/requarks/wiki:2
+          image: ghcr.io/requarks/wiki:3.9.0
           command:
             - sh
             - -ec
@@ -39,10 +39,12 @@ spec:
               mountPath: /ssh
       containers:
         - name: wikijs
-          image: ghcr.io/requarks/wiki:2
+          image: ghcr.io/requarks/wiki:3.9.0
           securityContext:
             readOnlyRootFilesystem: true
           volumeMounts:
+            - name: cache
+              mountPath: /wiki/.cache
             - name: tmp
               mountPath: /tmp
             - name: data
@@ -51,6 +53,8 @@ spec:
         # readOnlyRootFilesystem: page content lives in the external postgres DB, but wikijs
         # still needs a writable working dir at /wiki/data (uploads/cache) — without it, the
         # background upload purge fails to mkdir /wiki/data/uploads and the app 500s. /tmp scratch.
+        - name: cache
+          emptyDir: {}
         - name: tmp
           emptyDir: {}
         - name: data
