@@ -18,7 +18,7 @@ spec:
 
     image:
       # renovate: datasource=docker depName=library/nextcloud
-      tag: "34.0.6"
+      tag: "34.0.7"
 
     replicaCount: 3
 
