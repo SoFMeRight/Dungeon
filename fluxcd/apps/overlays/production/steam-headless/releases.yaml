@@ -15,7 +15,7 @@ releases:
     tag: "{version}"
     asset: PrismLauncher-Linux-x86_64.AppImage
     # renovate: datasource=github-releases depName=PrismLauncher/PrismLauncher
-    version: "11.1.1"
+    version: "12.0.0"
     layout: raw
     mode: "0755"
     dest: /home/steamheadless/Applications/PrismLauncher.AppImage
