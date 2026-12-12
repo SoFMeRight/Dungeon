@@ -8,7 +8,7 @@ spec:
     spec:
       containers:
         - name: admin-frontend
-          image: docker.io/appflowyinc/admin_frontend:0.22.4
+          image: docker.io/appflowyinc/admin_frontend:0.22.6
           resources:
             requests:
               memory: 170Mi
