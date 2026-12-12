@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: searxng
-          image: ghcr.io/searxng/searxng:2026.12.6-410179429
+          image: ghcr.io/searxng/searxng:2026.12.12-24d2ed53d
           env:
             - name: SEARXNG_BASE_URL
               value: "https://search.pcfae.com/"
