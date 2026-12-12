@@ -57,7 +57,7 @@ spec:
               done
       containers:
         - name: api
-          image: docker.io/jhumanj/opnform-api:2.8.8
+          image: docker.io/jhumanj/opnform-api:2.8.9
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

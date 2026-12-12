@@ -22,7 +22,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: client
-          image: docker.io/jhumanj/opnform-client:2.8.8
+          image: docker.io/jhumanj/opnform-client:2.8.9
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
