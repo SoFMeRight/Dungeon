@@ -10,7 +10,7 @@ spec:
         runAsGroup: 1000
       containers:
         - name: guacd
-          image: docker.io/guacamole/guacd@sha256:d3d2d6eda03acfcb51ccc162dc6d261f3971851064f4229c59c8f31f6a5dcde4
+          image: docker.io/guacamole/guacd@sha256:251325078fe4fad70293f74f2358de4190b934a1b394d1800568482f9d2aee8f
           securityContext:
             readOnlyRootFilesystem: true
           resources:
