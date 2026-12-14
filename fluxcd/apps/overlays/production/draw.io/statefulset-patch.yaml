@@ -14,7 +14,7 @@ spec:
         runAsGroup: 999
       containers:
         - name: draw-io
-          image: docker.io/jgraph/drawio:32.8.3
+          image: docker.io/jgraph/drawio:32.8.8
           securityContext:
             readOnlyRootFilesystem: true
           resources:
