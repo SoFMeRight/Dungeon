@@ -9,7 +9,7 @@ spec:
         - name: render-plan
           image: docker.io/busybox:1.38
         - name: configuration
-          image: docker.io/stalwartlabs/cli:1.0.14
+          image: docker.io/stalwartlabs/cli:2.0.0
           resources:
             requests:
               memory: 32Mi
