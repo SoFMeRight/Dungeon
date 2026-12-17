@@ -44,7 +44,7 @@ releases:
     tag: "app-catalog-{version}"
     asset: "app-catalog-{version}.tar.gz"
     # renovate: datasource=github-releases depName=headlamp-k8s/plugins extractVersion=^app-catalog-(?<version>.+)$
-    version: "0.9.1"
+    version: "0.10.0"
     verify: github-digest
     layout: tar
     strip: 1
