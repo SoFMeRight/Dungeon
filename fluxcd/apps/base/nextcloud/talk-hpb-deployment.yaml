@@ -51,7 +51,7 @@ spec:
               mountPath: /config
       containers:
         - name: signaling
-          image: docker.io/strukturag/nextcloud-spreed-signaling:latest@sha256:8eca17b14d6291ca35cb9dceb03da5579e57396827eafcf945e142c2ae2fbfb2
+          image: docker.io/strukturag/nextcloud-spreed-signaling:latest@sha256:af696b8f5b71d4f3e76f952cadd0484fafced9538938abd452d7903faa50a38a
           # Image starts root + su-exec-drops to its own user — needs SETUID/SETGID.
           securityContext:
             allowPrivilegeEscalation: false
