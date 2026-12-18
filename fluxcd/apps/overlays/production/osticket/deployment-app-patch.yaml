@@ -22,7 +22,7 @@ spec:
           # nginx real_ip + entrypoint TRUSTED_PROXIES. Tag kept for readability/Renovate;
           # the digest forces the rollout to adopt this exact build (the tag alone wouldn't
           # re-pull a cached image). Renovate tracks digest updates as the tag is rebuilt.
-          image: ghcr.io/homelabhd/osticket:v1.18.5@sha256:d514d8064fd9530ca8bbf52622bdf3074e545be5f2796723897980fadd80f507
+          image: ghcr.io/homelabhd/osticket:v1.18.5@sha256:98b36cccf3f0ab96201b1035bc209c05bcbab8284c9488acf0509102a7e4cbc4
           env:
             # Trust the in-cluster mesh/gateway so nginx real_ip takes the client
             # from X-Real-Ip (injected by envoyfilter-osticket-realip-*) — makes

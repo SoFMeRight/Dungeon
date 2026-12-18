@@ -18,4 +18,4 @@ spec:
               image: docker.io/busybox:1.38
           containers:
             - name: osticket-cron
-              image: ghcr.io/homelabhd/osticket:v1.18.5@sha256:d514d8064fd9530ca8bbf52622bdf3074e545be5f2796723897980fadd80f507
+              image: ghcr.io/homelabhd/osticket:v1.18.5@sha256:98b36cccf3f0ab96201b1035bc209c05bcbab8284c9488acf0509102a7e4cbc4
