@@ -245,7 +245,7 @@ releases:
     tag: "v{version}"
     asset: "Dusklight-v{version}-linux-x86_64.AppImage"
     # renovate: datasource=github-releases depName=TwilitRealm/dusklight
-    version: "2.0.3"
+    version: "2.0.4"
     layout: raw
     mode: "0755"
     dest: /home/steamheadless/Applications/Dusklight.AppImage
