@@ -109,7 +109,7 @@ spec:
                 sleep 5
               done
         - name: run-migrations
-          image: docker.io/kimai/kimai2:apache@sha256:66538f228da652fb14ae5ec4046af76472200acc10c4c1825cf5cba4a3607a2b
+          image: docker.io/kimai/kimai2:apache@sha256:90ff713f9b9fbad64be81674175ec0d714d0fe81bc312cef83d06e7171ba8203
           # apache-root (master root → setuid workers www-data 33, entrypoint chowns Symfony var).
           # Partial hardening: drop ALL + file-perm/setuid caps + seccomp (:8001 unprivileged).
           securityContext:
@@ -147,7 +147,7 @@ spec:
               mountPath: /env-config
               readOnly: true
         - name: create-admin-user
-          image: docker.io/kimai/kimai2:apache@sha256:66538f228da652fb14ae5ec4046af76472200acc10c4c1825cf5cba4a3607a2b
+          image: docker.io/kimai/kimai2:apache@sha256:90ff713f9b9fbad64be81674175ec0d714d0fe81bc312cef83d06e7171ba8203
           # apache-root (master root → setuid workers www-data 33, entrypoint chowns Symfony var).
           # Partial hardening: drop ALL + file-perm/setuid caps + seccomp (:8001 unprivileged).
           securityContext:
@@ -207,7 +207,7 @@ spec:
               readOnly: true
       containers:
         - name: kimai
-          image: docker.io/kimai/kimai2:apache@sha256:66538f228da652fb14ae5ec4046af76472200acc10c4c1825cf5cba4a3607a2b
+          image: docker.io/kimai/kimai2:apache@sha256:90ff713f9b9fbad64be81674175ec0d714d0fe81bc312cef83d06e7171ba8203
           # apache-root (master root → setuid workers www-data 33, entrypoint chowns Symfony var).
           # Partial hardening: drop ALL + file-perm/setuid caps + seccomp (:8001 unprivileged).
           securityContext:

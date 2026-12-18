@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: kimai
-          image: docker.io/kimai/kimai2:apache@sha256:66538f228da652fb14ae5ec4046af76472200acc10c4c1825cf5cba4a3607a2b
+          image: docker.io/kimai/kimai2:apache@sha256:90ff713f9b9fbad64be81674175ec0d714d0fe81bc312cef83d06e7171ba8203
           env:
             - name: TRUSTED_HOSTS
               value: "localhost|127.0.0.1|kimai|kimai.pcfae.com"
