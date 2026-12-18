@@ -7,4 +7,4 @@ spec:
   chart:
     spec:
       # renovate: datasource=helm depName=stunner registryUrl=https://l7mp.io/stunner
-      version: "1.2.1"
+      version: "2.0.2"
