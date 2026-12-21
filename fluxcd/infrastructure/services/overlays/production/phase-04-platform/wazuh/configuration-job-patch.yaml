@@ -9,7 +9,7 @@ spec:
         - name: pull-secret-cr-optcp-optcp-k8s-dungeon-public
       initContainers:
         - name: security-config
-          image: docker.io/wazuh/wazuh-indexer:4.14.11
+          image: docker.io/wazuh/wazuh-indexer:4.14.12
       containers:
         - name: configure
           image: ghcr.io/homelabhd/ansible:v2.22.1@sha256:98a7e2e6267c273c09aa460783a7459f01cc302b632e8de35558ee1a5a664aa3

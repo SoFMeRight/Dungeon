@@ -7,7 +7,7 @@ spec:
     spec:
       containers:
         - name: wazuh-dashboard
-          image: docker.io/wazuh/wazuh-dashboard:4.14.11
+          image: docker.io/wazuh/wazuh-dashboard:4.14.12
           resources:
             requests:
               cpu: 7m
