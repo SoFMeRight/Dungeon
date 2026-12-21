@@ -4,7 +4,7 @@ metadata:
   name: rook-ceph-external
 spec:
   cephVersion:
-    image: quay.io/ceph/ceph:v19.2.7@sha256:3fc0a79f1c671f0e75be24ba77a4ab32227e5ea080e16dfc0840a1dc6c30bf7e
+    image: quay.io/ceph/ceph:v19.2.8@sha256:7ee84bfe74b0c3b13645338c71c21e08d4e1dd487e60200ddc9bfe230d2d765b
   # Crash collector disabled - no Ceph daemons run in K8s for external clusters
   crashCollector:
     disable: true
