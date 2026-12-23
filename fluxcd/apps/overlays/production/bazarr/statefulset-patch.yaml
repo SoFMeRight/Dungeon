@@ -11,7 +11,7 @@ spec:
     spec:
       containers:
         - name: bazarr
-          image: docker.io/linuxserver/bazarr:v1.6.2-ls370
+          image: docker.io/linuxserver/bazarr:v1.6.3-ls378
           env:
             - name: TZ
               value: "America/Los_Angeles"
