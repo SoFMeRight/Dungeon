@@ -11,7 +11,7 @@ spec:
     spec:
       initContainers:
         - name: import-cert
-          image: docker.io/linuxserver/unifi-network-application:10.6.109-ls152
+          image: docker.io/linuxserver/unifi-network-application:10.6.111-ls161
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000
@@ -50,7 +50,7 @@ spec:
               readOnly: true
       containers:
         - name: unifi-network-application-app
-          image: docker.io/linuxserver/unifi-network-application:10.6.109-ls152
+          image: docker.io/linuxserver/unifi-network-application:10.6.111-ls161
           env:
             - name: TZ
               value: "America/Los_Angeles"
