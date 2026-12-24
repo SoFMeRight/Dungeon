@@ -15,7 +15,7 @@ spec:
         runAsGroup: 1000
       initContainers:
         - name: install-git-key
-          image: ghcr.io/requarks/wiki:3.9.0
+          image: ghcr.io/requarks/wiki:3.12.0
           command:
             - sh
             - -ec
@@ -39,7 +39,7 @@ spec:
               mountPath: /ssh
       containers:
         - name: wikijs
-          image: ghcr.io/requarks/wiki:3.9.0
+          image: ghcr.io/requarks/wiki:3.12.0
           securityContext:
             readOnlyRootFilesystem: true
           volumeMounts:
