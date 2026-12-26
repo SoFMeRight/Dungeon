@@ -21,7 +21,7 @@ spec:
             - name: tmp
               mountPath: /tmp
         - name: gluetun
-          image: docker.io/qmcgaw/gluetun:v3.41.3
+          image: docker.io/qmcgaw/gluetun:v3.41.4
           env:
             - name: VPN_SERVICE_PROVIDER
               value: "private internet access"
