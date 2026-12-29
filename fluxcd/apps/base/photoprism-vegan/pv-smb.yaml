@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: photoprism-vegan-nas
+  name: photoprism-vegan-originals
 spec:
   capacity:
     storage: 1Ti
@@ -18,9 +18,9 @@ spec:
   csi:
     driver: smb.csi.k8s.io
     readOnly: false
-    volumeHandle: photoprism-vegan-nas
+    volumeHandle: photoprism-vegan-originals
     volumeAttributes:
-      source: //gringotts/YesImVegan
+      source: //gringotts/YesImVegan/Gallery/Library
     nodeStageSecretRef:
       name: photoprism-vegan-smb-secret
       namespace: yesimvegan-web
@@ -28,11 +28,50 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: photoprism-vegan-nas
+  name: photoprism-vegan-originals
 spec:
   accessModes: [ReadWriteMany]
   resources:
     requests:
       storage: 1Ti
   storageClassName: smb
-  volumeName: photoprism-vegan-nas
+  volumeName: photoprism-vegan-originals
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: photoprism-vegan-import
+spec:
+  capacity:
+    storage: 1Ti
+  accessModes: [ReadWriteMany]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: smb
+  mountOptions:
+    - vers=3.1.1
+    - hard
+    - dir_mode=0777
+    - file_mode=0777
+    - uid=1000
+    - gid=1000
+  csi:
+    driver: smb.csi.k8s.io
+    readOnly: false
+    volumeHandle: photoprism-vegan-import
+    volumeAttributes:
+      source: //gringotts/YesImVegan/Gallery/Import
+    nodeStageSecretRef:
+      name: photoprism-vegan-smb-secret
+      namespace: yesimvegan-web
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: photoprism-vegan-import
+spec:
+  accessModes: [ReadWriteMany]
+  resources:
+    requests:
+      storage: 1Ti
+  storageClassName: smb
+  volumeName: photoprism-vegan-import

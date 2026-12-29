@@ -151,19 +151,17 @@ spec:
               mountPath: /photoprism/storage
             - name: originals
               mountPath: /photoprism/originals
-              subPath: originals
             - name: import
               mountPath: /photoprism/import
-              subPath: import
           securityContext:
             privileged: false
       volumes:
         - name: originals
           persistentVolumeClaim:
-            claimName: photoprism-vegan-nas
+            claimName: photoprism-vegan-originals
         - name: import
           persistentVolumeClaim:
-            claimName: photoprism-vegan-nas
+            claimName: photoprism-vegan-import
   volumeClaimTemplates:
     - metadata:
         name: storage
