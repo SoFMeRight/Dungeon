@@ -3,23 +3,23 @@
   "toolchains": [
     {
       "name": "cosign",
-      "resolved": "3.1.6",
+      "resolved": "3.1.7",
       "sha256": {
-        "linux/amd64": "318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6"
+        "linux/amd64": "51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe"
       }
     },
     {
       "name": "flux",
-      "resolved": "2.10.1",
+      "resolved": "2.10.2",
       "sha256": {
-        "linux/amd64": "967365ff84aabc97871827ff33713ef0c09f62dd83c18759e3a5e39adcea9285"
+        "linux/amd64": "bb8d4e122bbd22224ecbbd519e0ef65d74e2468410f4293ad56926d1db769544"
       }
     },
     {
       "name": "grype",
-      "resolved": "0.122.1",
+      "resolved": "0.124.0",
       "sha256": {
-        "linux/amd64": "f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538"
+        "linux/amd64": "eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe"
       }
     },
     {
@@ -31,9 +31,9 @@
     },
     {
       "name": "kubectl",
-      "resolved": "1.37.4",
+      "resolved": "1.38.0",
       "sha256": {
-        "linux/amd64": "dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8"
+        "linux/amd64": "1926169e7cc6b4db41157ea544fb523ef2bf610602d2685839e5628fea9c6cdd"
       }
     },
     {
@@ -45,16 +45,16 @@
     },
     {
       "name": "osv-scanner",
-      "resolved": "2.7.1",
+      "resolved": "2.8.1",
       "sha256": {
-        "linux/amd64": "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8"
+        "linux/amd64": "57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f"
       }
     },
     {
       "name": "syft",
-      "resolved": "1.57.2",
+      "resolved": "1.58.0",
       "sha256": {
-        "linux/amd64": "ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b"
+        "linux/amd64": "8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8"
       }
     },
     {
