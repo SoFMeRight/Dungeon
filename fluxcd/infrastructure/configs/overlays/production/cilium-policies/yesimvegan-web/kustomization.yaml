@@ -5,3 +5,4 @@ resources:
   - cnp-default-deny-ingress.yaml
   - cnp-egress-mealie.yaml
   - cnp-egress-wikijs-vegan.yaml
+  - cnp-egress-photoprism-vegan.yaml

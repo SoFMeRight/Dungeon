@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: photoprism-vegan
+spec:
+  type: ClusterIP
+  selector:
+    app: photoprism-vegan
+  ports:
+    - name: http
+      port: 2342
+      targetPort: 2342
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: photoprism-vegan-mariadb
+spec:
+  type: ClusterIP
+  selector:
+    app: photoprism-vegan-mariadb
+  ports:
+    - name: mysql
+      port: 3306
+      targetPort: 3306
+      protocol: TCP

@@ -5,6 +5,7 @@ resources:
   - ../../../../base/istio-policies
   - allow-intra-breakglass.yaml
   - allow-mealie-to-mealie-postgres.yaml
+  - allow-photoprism-vegan-to-mariadb.yaml
   - allow-wikijs-vegan-to-wikijs-vegan-db.yaml
   - allow-gateway-ingress-phloem.yaml
   - allow-gateway-ingress-cell-membrane.yaml

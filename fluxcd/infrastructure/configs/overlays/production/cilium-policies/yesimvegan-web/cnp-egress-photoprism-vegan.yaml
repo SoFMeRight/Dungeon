@@ -1,0 +1,37 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-photoprism-vegan-egress
+spec:
+  description: >-
+    PhotoPrism needs in-cluster access to Zitadel and its MariaDB service.
+  enableDefaultDeny:
+    ingress: false
+    egress: false
+  endpointSelector:
+    matchLabels:
+      app: photoprism-vegan
+  egress:
+    - toEntities:
+        - cluster
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-photoprism-vegan-to-mariadb
+spec:
+  description: Allow PhotoPrism to access its MariaDB service on 3306/TCP.
+  enableDefaultDeny:
+    ingress: false
+    egress: false
+  endpointSelector:
+    matchLabels:
+      app: photoprism-vegan-mariadb
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            app: photoprism-vegan
+      toPorts:
+        - ports:
+            - port: "3306"
+              protocol: TCP

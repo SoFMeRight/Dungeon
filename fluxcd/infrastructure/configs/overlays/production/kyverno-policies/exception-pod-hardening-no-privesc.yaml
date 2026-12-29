@@ -32,6 +32,7 @@ spec:
           // Matched by app label to exclude the compliant mariadb sidecars.
           object.kind == 'Pod' && object.metadata.namespace == 'arbitorium-restricted' && object.metadata.?labels[?'app'].orValue('') == 'photoprism' ||
           object.kind == 'Pod' && object.metadata.namespace == 'kai-private' && object.metadata.?labels[?'app'].orValue('') == 'photoprism-x' ||
+          object.kind == 'Pod' && object.metadata.namespace == 'yesimvegan-web' && object.metadata.?labels[?'app'].orValue('') == 'photoprism-vegan' ||
           // bank-vaults operator + openbao (Vault) pods — openbao's sidecars are hardened by the
           // mutate-vault-sidecar-hardening policy on create; this exception is the safety belt for that
           // policy's failurePolicy:Ignore (a Kyverno blip must not block Vault pod creation).

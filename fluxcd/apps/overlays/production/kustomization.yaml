@@ -81,6 +81,7 @@ resources:
   - navidrome
   - photoprism
   - photoprism-x
+  - photoprism-vegan
   - plex
   # Media Stack - Combined downloadarrs pod
   - downloadarrs  # qbittorrent + radarr + sonarr + lidarr + readarr

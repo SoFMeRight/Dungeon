@@ -1,0 +1,6 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: photoprism-vegan
+  labels:
+    policy.prplanit.com/ingress: "true"

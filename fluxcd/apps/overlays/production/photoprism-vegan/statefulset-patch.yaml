@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: photoprism-vegan
+spec:
+  template:
+    metadata:
+      labels:
+        policy.prplanit.com/ingress: "true"
+        policy.prplanit.com/cap.oidc: "true"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 2432
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - name: storage
+          persistentVolumeClaim:
+            claimName: photoprism-vegan-storage
+      containers:
+        - name: photoprism-vegan
+          resources:
+            requests:
+              cpu: 2m
+              memory: 458Mi
+            limits:
+              cpu: 346m
+              memory: 458Mi
+          securityContext:
+            allowPrivilegeEscalation: true
+            capabilities:
+              drop: [ALL]
+              add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID]
+          env:
+            - name: PHOTOPRISM_SITE_URL
+              value: "https://gallery.yesimvegan.com"
+            - name: PHOTOPRISM_SITE_CAPTION
+              value: "YesImVegan Gallery"
+            - name: PHOTOPRISM_SITE_AUTHOR
+              value: "YesImVegan"
+            - name: PHOTOPRISM_DISABLE_TLS
+              value: "true"
+            - name: PHOTOPRISM_DEFAULT_TLS
+              value: "false"
+            - name: PHOTOPRISM_DISABLE_CHOWN
+              value: "true"
+            - name: PHOTOPRISM_STORAGE_PATH
+              value: /photoprism/storage

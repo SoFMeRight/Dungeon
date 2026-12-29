@@ -71,6 +71,8 @@ spec:
             name.matches('^anirra-.*$') ||
           object.kind == 'Pod' && object.metadata.namespace == 'arbitorium-restricted' &&
             name.matches('^(immich-.*|lubelogger-.*|monica-.*|paperless-webserver-.*|photoprism-.*)$') ||
+          object.kind == 'Pod' && object.metadata.namespace == 'yesimvegan-web' &&
+            name.matches('^photoprism-vegan-.*$') ||
           // optcp-staff-suite — kimai apache + sidecars.
           object.kind == 'Pod' && object.metadata.namespace == 'optcp-staff-suite' &&
             name.matches('^kimai-.*$') ||
