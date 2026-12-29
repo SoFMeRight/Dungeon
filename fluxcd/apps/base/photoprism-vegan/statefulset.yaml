@@ -149,19 +149,14 @@ spec:
           volumeMounts:
             - name: storage
               mountPath: /photoprism/storage
-            - name: originals
+            - name: gallery
               mountPath: /photoprism/originals
-            - name: import
-              mountPath: /photoprism/import
           securityContext:
             privileged: false
       volumes:
-        - name: originals
+        - name: gallery
           persistentVolumeClaim:
-            claimName: photoprism-vegan-originals
-        - name: import
-          persistentVolumeClaim:
-            claimName: photoprism-vegan-import
+            claimName: photoprism-vegan-gallery
   volumeClaimTemplates:
     - metadata:
         name: storage
