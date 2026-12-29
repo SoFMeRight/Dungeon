@@ -70,7 +70,7 @@ spec:
           path "operationtimecapsule/metadata/*" {
             capabilities = ["read", "list"]
           }
-          path "operation/YesImVegan/Gallery/yesimvegan/data/apps/photoprism" {
+          path "yesimvegan/data/apps/photoprism" {
             capabilities = ["read"]
           }
           path "precisionplanit/data/*" {
