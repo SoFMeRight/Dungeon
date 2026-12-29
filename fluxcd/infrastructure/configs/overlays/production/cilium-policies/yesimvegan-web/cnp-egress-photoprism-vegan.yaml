@@ -35,3 +35,22 @@ spec:
         - ports:
             - port: "3306"
               protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-cell-membrane-to-photoprism-vegan
+spec:
+  description: Allow the public cell-membrane gateway to reach PhotoPrism on 2342/TCP.
+  endpointSelector:
+    matchLabels:
+      app: photoprism-vegan
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: optcp-ingress-public
+            gateway.networking.k8s.io/gateway-name: cell-membrane-ingress-gateway
+      toPorts:
+        - ports:
+            - port: "2342"
+              protocol: TCP
