@@ -70,9 +70,6 @@ spec:
           path "operationtimecapsule/metadata/*" {
             capabilities = ["read", "list"]
           }
-          path "yesimvegan/data/apps/photoprism" {
-            capabilities = ["read"]
-          }
           path "precisionplanit/data/*" {
             capabilities = ["read", "list"]
           }
@@ -125,6 +122,15 @@ spec:
             capabilities = ["read", "list"]
           }
           path "prplanit/metadata/*" {
+            capabilities = ["read", "list"]
+          }
+      # Tenant policy (audits/Secret-Storage.md): reads only the yesimvegan mount.
+      - name: external-secrets-yesimvegan
+        rules: |
+          path "yesimvegan/data/*" {
+            capabilities = ["read", "list"]
+          }
+          path "yesimvegan/metadata/*" {
             capabilities = ["read", "list"]
           }
       # zitadel-configuration writes the admin-SA PAT it mints and caches the flatroles
@@ -354,6 +360,11 @@ spec:
             bound_service_account_names: ["external-secrets-vault"]
             bound_service_account_namespaces: ["optcp-secrets"]
             policies: ["external-secrets-prplanit"]
+            ttl: 24h
+          - name: external-secrets-yesimvegan
+            bound_service_account_names: ["external-secrets-vault"]
+            bound_service_account_namespaces: ["optcp-secrets"]
+            policies: ["external-secrets-yesimvegan"]
             ttl: 24h
           - name: optcp-docker-io
             bound_service_account_names: ["external-secrets-vault"]
