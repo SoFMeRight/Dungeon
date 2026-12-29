@@ -132,6 +132,8 @@ spec:
               value: "true"
             - name: PHOTOPRISM_OIDC_WEBDAV
               value: "false"
+            - name: PHOTOPRISM_IMPORT_PATH
+              value: /photoprism/storage/import
             - name: PHOTOPRISM_FFMPEG_ENCODER
               value: software
             - name: PHOTOPRISM_INIT
