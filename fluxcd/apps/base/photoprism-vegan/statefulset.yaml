@@ -133,7 +133,7 @@ spec:
             - name: PHOTOPRISM_OIDC_WEBDAV
               value: "false"
             - name: PHOTOPRISM_IMPORT_PATH
-              value: /photoprism/storage/import
+              value: /photoprism/import
             - name: PHOTOPRISM_FFMPEG_ENCODER
               value: software
             - name: PHOTOPRISM_INIT
@@ -151,14 +151,19 @@ spec:
           volumeMounts:
             - name: storage
               mountPath: /photoprism/storage
-            - name: gallery
+            - name: library
               mountPath: /photoprism/originals
+            - name: import
+              mountPath: /photoprism/import
           securityContext:
             privileged: false
       volumes:
-        - name: gallery
+        - name: library
           persistentVolumeClaim:
-            claimName: photoprism-vegan-gallery
+            claimName: photoprism-vegan-library
+        - name: import
+          persistentVolumeClaim:
+            claimName: photoprism-vegan-import
   volumeClaimTemplates:
     - metadata:
         name: storage
