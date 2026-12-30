@@ -23,6 +23,22 @@ spec:
         - name: branding
           configMap:
             name: photoprism-vegan-branding
+        - name: navigation-css
+          emptyDir: {}
+      initContainers:
+        - name: prepare-navigation-css
+          image: docker.io/photoprism/photoprism:261029
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              source=/opt/photoprism/assets/static/build/app.2bf63b2b.css
+              target=/navigation-css/app.2bf63b2b.css
+              cp "$source" "$target"
+              printf '\n.nav-logo img.animate-hue{animation:none!important;-webkit-animation:none!important;-moz-animation:none!important;filter:none!important}\n' >> "$target"
+              gzip -c "$target" > "$target.gz"
+          volumeMounts:
+            - name: navigation-css
+              mountPath: /navigation-css
       containers:
         - name: photoprism-vegan
           resources:
@@ -54,6 +70,8 @@ spec:
               value: "https://yesimvegan.com/img/Vegan_Icon_20230422.svg"
             - name: PHOTOPRISM_APP_ICON
               value: "yesimvegan"
+            - name: PHOTOPRISM_HTTP_COMPRESSION
+              value: "gzip"
             - name: PHOTOPRISM_DISABLE_TLS
               value: "true"
             - name: PHOTOPRISM_DEFAULT_TLS
@@ -69,4 +87,12 @@ spec:
             - name: branding
               mountPath: /opt/photoprism/assets/static/icons/yesimvegan.svg
               subPath: yesimvegan.svg
+              readOnly: true
+            - name: navigation-css
+              mountPath: /opt/photoprism/assets/static/build/app.2bf63b2b.css
+              subPath: app.2bf63b2b.css
+              readOnly: true
+            - name: navigation-css
+              mountPath: /opt/photoprism/assets/static/build/app.2bf63b2b.css.gz
+              subPath: app.2bf63b2b.css.gz
               readOnly: true
