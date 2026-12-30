@@ -32,8 +32,11 @@ spec:
           args:
             - |
               source=/opt/photoprism/assets/static/build/app.2bf63b2b.css
-              target=/navigation-css/app.2bf63b2b.css
+              target=/navigation-css/app.yiv-branding.css
               cp "$source" "$target"
+              manifest=/navigation-css/assets.json
+              sed 's/"app.css": "app.2bf63b2b.css"/"app.css": "app.yiv-branding.css"/' \
+                /opt/photoprism/assets/static/build/assets.json > "$manifest"
               cat >> "$target" <<'CSS'
               .nav-logo img.animate-hue {
                 animation: none !important;
@@ -50,6 +53,7 @@ spec:
               }
               CSS
               gzip -c "$target" > "$target.gz"
+              gzip -c "$manifest" > "$manifest.gz"
           volumeMounts:
             - name: navigation-css
               mountPath: /navigation-css
@@ -103,10 +107,18 @@ spec:
               subPath: yesimvegan.svg
               readOnly: true
             - name: navigation-css
-              mountPath: /opt/photoprism/assets/static/build/app.2bf63b2b.css
-              subPath: app.2bf63b2b.css
+              mountPath: /opt/photoprism/assets/static/build/app.yiv-branding.css
+              subPath: app.yiv-branding.css
               readOnly: true
             - name: navigation-css
-              mountPath: /opt/photoprism/assets/static/build/app.2bf63b2b.css.gz
-              subPath: app.2bf63b2b.css.gz
+              mountPath: /opt/photoprism/assets/static/build/app.yiv-branding.css.gz
+              subPath: app.yiv-branding.css.gz
+              readOnly: true
+            - name: navigation-css
+              mountPath: /opt/photoprism/assets/static/build/assets.json
+              subPath: assets.json
+              readOnly: true
+            - name: navigation-css
+              mountPath: /opt/photoprism/assets/static/build/assets.json.gz
+              subPath: assets.json.gz
               readOnly: true
