@@ -32,10 +32,10 @@ spec:
           args:
             - |
               source=/opt/photoprism/assets/static/build/app.2bf63b2b.css
-              target=/navigation-css/app.yiv-branding.css
+              target=/navigation-css/app.yiv-centered.css
               cp "$source" "$target"
               manifest=/navigation-css/assets.json
-              sed 's/"app.css": "app.2bf63b2b.css"/"app.css": "app.yiv-branding.css"/' \
+              sed 's/"app.css": "app.2bf63b2b.css"/"app.css": "app.yiv-centered.css"/' \
                 /opt/photoprism/assets/static/build/assets.json > "$manifest"
               cat >> "$target" <<'CSS'
               .nav-logo img.animate-hue {
@@ -45,11 +45,17 @@ spec:
                 filter: none !important;
               }
               .navigation-home .nav-toolbar-title a {
-                font-size: 0 !important;
+                position: relative;
+                visibility: hidden;
               }
               .navigation-home .nav-toolbar-title a::after {
                 content: "YesImVegan";
-                font-size: 1rem !important;
+                position: absolute;
+                left: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                visibility: visible;
+                white-space: nowrap;
               }
               CSS
               gzip -c "$target" > "$target.gz"
@@ -107,12 +113,12 @@ spec:
               subPath: yesimvegan.svg
               readOnly: true
             - name: navigation-css
-              mountPath: /opt/photoprism/assets/static/build/app.yiv-branding.css
-              subPath: app.yiv-branding.css
+              mountPath: /opt/photoprism/assets/static/build/app.yiv-centered.css
+              subPath: app.yiv-centered.css
               readOnly: true
             - name: navigation-css
-              mountPath: /opt/photoprism/assets/static/build/app.yiv-branding.css.gz
-              subPath: app.yiv-branding.css.gz
+              mountPath: /opt/photoprism/assets/static/build/app.yiv-centered.css.gz
+              subPath: app.yiv-centered.css.gz
               readOnly: true
             - name: navigation-css
               mountPath: /opt/photoprism/assets/static/build/assets.json
