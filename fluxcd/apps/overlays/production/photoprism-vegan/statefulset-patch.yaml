@@ -20,6 +20,9 @@ spec:
         - name: storage
           persistentVolumeClaim:
             claimName: photoprism-vegan-storage
+        - name: branding
+          configMap:
+            name: photoprism-vegan-branding
       containers:
         - name: photoprism-vegan
           resources:
@@ -49,6 +52,8 @@ spec:
               value: "YesImVegan Gallery"
             - name: PHOTOPRISM_SITE_FAVICON
               value: "https://yesimvegan.com/img/Vegan_Icon_20230422.svg"
+            - name: PHOTOPRISM_APP_ICON
+              value: "yesimvegan"
             - name: PHOTOPRISM_DISABLE_TLS
               value: "true"
             - name: PHOTOPRISM_DEFAULT_TLS
@@ -57,3 +62,11 @@ spec:
               value: "true"
             - name: PHOTOPRISM_STORAGE_PATH
               value: /photoprism/storage
+          volumeMounts:
+            - name: branding
+              mountPath: /opt/photoprism/assets/static/icons/yesimvegan
+              readOnly: true
+            - name: branding
+              mountPath: /opt/photoprism/assets/static/icons/yesimvegan.svg
+              subPath: yesimvegan.svg
+              readOnly: true

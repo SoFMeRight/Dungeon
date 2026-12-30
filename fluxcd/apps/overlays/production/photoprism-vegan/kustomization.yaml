@@ -5,6 +5,25 @@ resources:
   - ../../../base/photoprism-vegan
   - httproute.yaml
   - persistent-volumes.yaml
+configMapGenerator:
+  - name: photoprism-vegan-branding
+    files:
+      - branding/yesimvegan.svg
+      - branding/icons/16.png
+      - branding/icons/32.png
+      - branding/icons/76.png
+      - branding/icons/114.png
+      - branding/icons/128.png
+      - branding/icons/144.png
+      - branding/icons/152.png
+      - branding/icons/160.png
+      - branding/icons/167.png
+      - branding/icons/180.png
+      - branding/icons/192.png
+      - branding/icons/196.png
+      - branding/icons/256.png
+      - branding/icons/400.png
+      - branding/icons/512.png
 patches:
   - path: statefulset-patch.yaml
     target:
