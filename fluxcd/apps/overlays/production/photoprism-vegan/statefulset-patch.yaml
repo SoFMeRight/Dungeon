@@ -39,8 +39,16 @@ spec:
               value: "https://gallery.yesimvegan.com"
             - name: PHOTOPRISM_SITE_CAPTION
               value: "YesImVegan Gallery"
+            - name: PHOTOPRISM_SITE_NAME
+              value: "YesImVegan Gallery"
+            - name: PHOTOPRISM_SITE_TITLE
+              value: "YesImVegan Gallery"
             - name: PHOTOPRISM_SITE_AUTHOR
               value: "YesImVegan"
+            - name: PHOTOPRISM_APP_NAME
+              value: "YesImVegan Gallery"
+            - name: PHOTOPRISM_SITE_FAVICON
+              value: "https://yesimvegan.com/img/Vegan_Icon_20230422.svg"
             - name: PHOTOPRISM_DISABLE_TLS
               value: "true"
             - name: PHOTOPRISM_DEFAULT_TLS
