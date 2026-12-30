@@ -34,7 +34,21 @@ spec:
               source=/opt/photoprism/assets/static/build/app.2bf63b2b.css
               target=/navigation-css/app.2bf63b2b.css
               cp "$source" "$target"
-              printf '\n.nav-logo img.animate-hue{animation:none!important;-webkit-animation:none!important;-moz-animation:none!important;filter:none!important}\n' >> "$target"
+              cat >> "$target" <<'CSS'
+              .nav-logo img.animate-hue {
+                animation: none !important;
+                -webkit-animation: none !important;
+                -moz-animation: none !important;
+                filter: none !important;
+              }
+              .navigation-home .nav-toolbar-title a {
+                font-size: 0 !important;
+              }
+              .navigation-home .nav-toolbar-title a::after {
+                content: "YesImVegan";
+                font-size: 1rem !important;
+              }
+              CSS
               gzip -c "$target" > "$target.gz"
           volumeMounts:
             - name: navigation-css
