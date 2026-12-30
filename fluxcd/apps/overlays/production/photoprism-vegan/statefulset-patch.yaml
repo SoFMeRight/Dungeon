@@ -27,7 +27,7 @@ spec:
           emptyDir: {}
       initContainers:
         - name: prepare-navigation-css
-          image: docker.io/photoprism/photoprism:261029
+          image: docker.io/photoprism/photoprism:261223
           command: ["/bin/sh", "-ec"]
           args:
             - |
