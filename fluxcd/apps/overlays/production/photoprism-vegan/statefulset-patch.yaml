@@ -24,11 +24,11 @@ spec:
         - name: photoprism-vegan
           resources:
             requests:
-              cpu: 2m
-              memory: 458Mi
+              cpu: 500m
+              memory: 1Gi
             limits:
-              cpu: 346m
-              memory: 458Mi
+              cpu: "2"
+              memory: 3Gi
           securityContext:
             allowPrivilegeEscalation: true
             capabilities:
