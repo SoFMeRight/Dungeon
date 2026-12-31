@@ -180,7 +180,7 @@ releases:
     tag: "{version}"
     asset_match: '^Paperboat-.*-Linux\.zip$'
     # renovate: datasource=github-releases depName=HarbourMasters/PaperBoat
-    version: "1.0.3"
+    version: "1.0.4"
     layout: zip
     executables: ["Paperboat.AppImage"]
     dest: /home/steamheadless/Applications/paperboat
