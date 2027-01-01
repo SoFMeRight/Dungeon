@@ -54,7 +54,7 @@ spec:
                   mountPath: /scripts
           containers:
             - name: kimai
-              image: docker.io/kimai/kimai2:apache@sha256:66538f228da652fb14ae5ec4046af76472200acc10c4c1825cf5cba4a3607a2b
+              image: docker.io/kimai/kimai2:apache@sha256:2d2c996dfafe0997ee85ca480aa39c8b9fbdd2908e4f09bff4b0cbeed9e51680
               securityContext:
                 allowPrivilegeEscalation: false
                 capabilities:
