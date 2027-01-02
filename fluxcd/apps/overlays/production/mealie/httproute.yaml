@@ -15,6 +15,19 @@ spec:
     - matches:
         - path:
             type: PathPrefix
+            value: /g/arbitorium
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            hostname: meals.yesimvegan.com
+            statusCode: 301
+            path:
+              type: ReplacePrefixMatch
+              replacePrefixMatch: /g/official
+    - matches:
+        - path:
+            type: PathPrefix
             value: /
       backendRefs:
         - name: mealie
